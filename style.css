@@ -1,0 +1,448 @@
+/* ASOSIY O'ZGARUVCHILAR (RANG PALITRASI) */
+:root {
+    --bg-red: #c24242;
+    --bg-dark: #333131;
+    --bg-cream: #cbbba0;
+    --text-cream: #f4eedc;
+    --text-maroon: #470a0a;
+    --text-olive: #6f6448;
+    --accent-coral: #d4655f;
+
+    --font-display: 'Anton', sans-serif;
+    --font-script: 'Alex Brush', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1919;
+    font-family: var(--font-body);
+    color: var(--text-cream);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* POSTER KONTEYNERI */
+.poster-container {
+    width: 100%;
+    max-width: 850px;
+    background-color: var(--bg-red);
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    position: relative;
+}
+
+.short-divider {
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background-color: rgba(244, 238, 220, 0.6);
+    margin: 12px 0;
+}
+
+.dark-line {
+    background-color: var(--text-maroon);
+}
+
+/* ================= 1. HEADER / HERO ================= */
+.hero-section {
+    padding: 30px 45px 0;
+    position: relative;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.top-line {
+    flex: 1;
+    height: 1px;
+    background-color: rgba(244, 238, 220, 0.35);
+    margin: 0 20px;
+}
+
+.main-title {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 15.5vw, 11.5rem);
+    line-height: 0.88;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    user-select: none;
+}
+
+.text-cream { color: var(--text-cream); }
+.text-maroon { color: var(--text-maroon); }
+.text-olive { color: var(--text-olive); }
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1.2fr;
+    align-items: end;
+    position: relative;
+    margin-top: -35px; /* Sarlavha ustiga biroz chiqishi uchun */
+}
+
+.hero-tagline {
+    padding-bottom: 130px;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.hero-portrait {
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-portrait img {
+    width: 115%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.hero-intro {
+    padding-bottom: 95px;
+    z-index: 3;
+}
+
+.name-badge {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+.signature-overlay {
+    font-family: var(--font-script);
+    font-size: 4.2rem;
+    color: var(--text-cream);
+    position: absolute;
+    top: -45px;
+    left: -30px;
+    transform: rotate(-10deg);
+    pointer-events: none;
+}
+
+.surname {
+    font-family: var(--font-display);
+    font-size: 3.6rem;
+    color: var(--text-maroon);
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+.role-title {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.bio-snippet {
+    font-size: 0.68rem;
+    line-height: 1.6;
+    opacity: 0.85;
+    max-width: 220px;
+}
+
+/* ================= 2. EXPLORE (QORAMTIR DIAGONAL) ================= */
+.explore-band {
+    background-color: var(--bg-dark);
+    margin-top: -85px;
+    padding: 110px 45px 100px;
+    position: relative;
+    z-index: 4;
+    /* Qiya kesim effekti */
+    clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 82%);
+}
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.portfolio-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.vertical-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: #9e9a9a;
+    border-left: 1px solid #666;
+    padding-left: 8px;
+}
+
+.nav-list {
+    list-style: none;
+    width: 100%;
+    max-width: 210px;
+}
+
+.nav-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-list li:last-child {
+    border-bottom: none;
+}
+
+.nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 9px 0;
+    text-decoration: none;
+    color: var(--text-cream);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-list a:hover {
+    color: var(--accent-coral);
+    transform: translateX(6px);
+}
+
+.nav-list .num {
+    font-family: var(--font-display);
+    color: var(--accent-coral);
+    font-size: 0.95rem;
+}
+
+.script-motto {
+    font-family: var(--font-script);
+    font-size: 3.3rem;
+    line-height: 0.95;
+    color: var(--text-cream);
+    transform: rotate(-10deg);
+    text-align: center;
+}
+
+.script-motto span {
+    display: block;
+}
+
+.script-motto span:nth-child(2) { margin-left: 25px; }
+.script-motto span:nth-child(3) { margin-left: 55px; }
+
+.freelance-status {
+    justify-self: end;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+}
+
+.pillars {
+    list-style: none;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+.globe-icon {
+    font-size: 2rem;
+    color: #9e9a9a;
+    margin: 8px 0 12px;
+    display: block;
+}
+
+.status-text {
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background-color: var(--accent-coral);
+    border-radius: 50%;
+    margin-left: 4px;
+}
+
+/* ================= 3. ABOUT ME (QAYMOQRANG DIAGONAL) ================= */
+.about-band {
+    background-color: var(--bg-cream);
+    margin-top: -85px;
+    padding: 100px 45px 0;
+    position: relative;
+    z-index: 3;
+    clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 82%);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+}
+
+.greeting {
+    color: var(--text-maroon);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.big-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 5.2rem);
+    line-height: 0.92;
+}
+
+.about-portrait img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin-left: auto;
+}
+
+/* ================= 4. FOOTER ================= */
+.poster-footer {
+    background-color: var(--bg-dark);
+    margin-top: -85px;
+    padding: 105px 45px 40px;
+    position: relative;
+    z-index: 5;
+    clip-path: polygon(0 0, 100% 24%, 100% 100%, 0 100%);
+    /* Fon uchun xira globus dekoratsiyasi */
+    background-image: radial-gradient(circle at 80% 45%, rgba(194, 66, 66, 0.25) 0%, transparent 55%);
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 180px 30px 1fr;
+    align-items: start;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.services-list {
+    list-style: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+}
+
+.footer-top .short-divider {
+    margin-top: 8px;
+}
+
+.about-description {
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: #d6d2d2;
+    max-width: 310px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.social-connect {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.connect-label {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.connect-line {
+    width: 35px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-cream);
+    font-size: 0.65rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--bg-red);
+    border-color: var(--bg-red);
+    transform: translateY(-2px);
+}
+
+.footer-signature {
+    font-family: var(--font-script);
+    font-size: 2.3rem;
+    color: var(--text-cream);
+    transform: rotate(-8deg);
+}
+
+/* ================= RESPONSIVE (MOBIL MOSLASHUV) ================= */
+@media (max-width: 768px) {
+    .hero-section, .explore-band, .about-band, .poster-footer {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .hero-content, .explore-grid, .about-grid, .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content { margin-top: 10px; }
+    .hero-tagline, .hero-intro { padding-bottom: 25px; }
+    .bio-snippet, .about-description { margin: 0 auto; }
+    .short-divider { margin: 12px auto; }
+    .signature-overlay { left: 50%; transform: translateX(-80%) rotate(-10deg); }
+
+    .explore-band, .about-band, .poster-footer {
+        clip-path: none;
+        margin-top: 0;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .portfolio-nav { justify-content: center; }
+    .freelance-status { justify-self: center; }
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+}
